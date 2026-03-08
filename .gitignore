@@ -1,0 +1,6 @@
+# 忽略資料檔
+*.csv
+*.xlsx
+# 忽略 Python 快取
+__pycache__/
+.ipynb_checkpoints/
