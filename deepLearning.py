@@ -35,7 +35,10 @@ model.compile(
     ]
 )
 
-model.fit(x_train, y_train, epochs=10, batch_size=32, verbose=1)
+class_weights = {0: 5.9, 1: 1.0}
+
+model.fit(x_train, y_train, epochs=10, batch_size=32,
+          verbose=1, class_weight=class_weights)
 
 loss, accuracy, recall, precision, auc = model.evaluate(
     x_test, y_test, verbose=0)
