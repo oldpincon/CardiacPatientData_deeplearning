@@ -3,8 +3,7 @@ import numpy as np
 
 # 1. 讀取數據
 # 直接使用從 C 槽開始的完整路徑
-train_df = pd.read_csv(
-    r'C:\Users\User\OneDrive\桌面\實驗室\論文\Data\CardiacPatientData.csv')
+train_df = pd.read_csv(r'C:\Users\User\OneDrive\桌面\實驗室\論文\Data\CardiacPatientData.csv')
 
 # 2. 定義需要處理的缺失欄位 (按缺失比例排序)
 # 這些欄位如果缺失，可能代表極高的死亡風險

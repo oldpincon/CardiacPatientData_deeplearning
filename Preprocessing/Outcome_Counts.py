@@ -1,6 +1,7 @@
 import pandas as pd
 
-train_df = pd.read_csv('CardiacPatientData.csv')
+train_df = pd.read_csv(
+    r'C:\Users\User\OneDrive\桌面\實驗室\論文\Data\CardiacPatientData.csv')
 
 # 查看存活與死亡的具體個數
 print("--- 數量統計 ---")
