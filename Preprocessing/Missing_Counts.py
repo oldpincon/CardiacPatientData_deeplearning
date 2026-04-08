@@ -1,7 +1,8 @@
 import pandas as pd
 import numpy as np
 
-train_df = pd.read_csv('CardiacPatientData.csv')
+train_df = pd.read_csv(
+    r'C:\Users\User\OneDrive\桌面\實驗室\論文\Data\CardiacPatientData.csv')
 
 train_df.isnull().sum()
 

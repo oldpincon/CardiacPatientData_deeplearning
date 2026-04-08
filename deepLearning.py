@@ -7,7 +7,9 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense
 import tensorflow as tf
 
-df = pd.read_csv('CardiacPatientData.csv')
+df = pd.read_csv(
+    r'C:\Users\User\OneDrive\桌面\實驗室\論文\Data\CardiacPatientData_Cleaned.csv')
+
 
 x = df.drop(['Outcome', 'ID'], axis=1).values
 y = df['Outcome'].values
