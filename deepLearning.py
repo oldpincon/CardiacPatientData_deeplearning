@@ -11,14 +11,20 @@ df = pd.read_csv(
     r'C:\Users\User\OneDrive\桌面\實驗室\論文\Data\CardiacPatientData_Cleaned.csv')
 
 
+# ✅ 嚴謹的實驗寫法 (避免數據洩漏)
 x = df.drop(['Outcome', 'ID'], axis=1).values
 y = df['Outcome'].values
 
-scaler = StandardScaler()
-x = scaler.fit_transform(x)
-
+# 1. 先切分資料，讓測試集完全獨立
 x_train, x_test, y_train, y_test = train_test_split(
     x, y, test_size=0.2, random_state=42)
+
+# 2. 建立 Scaler
+scaler = StandardScaler()
+
+# 3. 重點：只用訓練集 fit (計算平均值與標準差)，再套用到兩者
+x_train = scaler.fit_transform(x_train)
+x_test = scaler.transform(x_test)
 
 model = Sequential([
     Dense(64, activation='relu', input_shape=(x_train.shape[1],)),
