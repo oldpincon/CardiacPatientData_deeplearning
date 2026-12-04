@@ -1,0 +1,31 @@
+[MLP_min10] 病人 103，IHCA 13，特徵 49 個
+WARNING:tensorflow:From C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+  repeat 1 fold 1：AUC 0.981  參數 {'h': 64, 'd': 0.5, 'l2': 0.01}  epoch 246  門檻 0.638  （297 秒）
+  repeat 1 fold 2：AUC 0.778  參數 {'h': 64, 'd': 0.2, 'l2': 0.01}  epoch 206  門檻 0.807  （997 秒）
+  repeat 1 fold 3：AUC 0.741  參數 {'h': 64, 'd': 0.2, 'l2': 0.01}  epoch 209  門檻 0.676  （1680 秒）
+  repeat 1 fold 4：AUC 1.000  參數 {'h': 64, 'd': 0.5, 'l2': 0.0001}  epoch 84  門檻 0.157  （2339 秒）
+  repeat 1 fold 5：AUC 1.000  參數 {'h': 16, 'd': 0.2, 'l2': 0.0001}  epoch 94  門檻 0.688  （2999 秒）
+  repeat 2 fold 1：AUC 0.630  參數 {'h': 16, 'd': 0.2, 'l2': 0.01}  epoch 300  門檻 0.959  （3713 秒）
+  repeat 2 fold 2：AUC 0.981  參數 {'h': 16, 'd': 0.2, 'l2': 0.01}  epoch 158  門檻 0.437  （4000 秒）
+  repeat 2 fold 3：AUC 1.000  參數 {'h': 64, 'd': 0.5, 'l2': 0.01}  epoch 295  門檻 0.840  （4692 秒）
+  repeat 2 fold 4：AUC 1.000  參數 {'h': 64, 'd': 0.5, 'l2': 0.0001}  epoch 41  門檻 0.399  （5273 秒）
+  repeat 2 fold 5：AUC 1.000  參數 {'h': 16, 'd': 0.5, 'l2': 0.01}  epoch 292  門檻 0.928  （5942 秒）
+  repeat 3 fold 1：AUC 1.000  參數 {'h': 16, 'd': 0.2, 'l2': 0.0001}  epoch 101  門檻 0.131  （6518 秒）
+  repeat 3 fold 2：AUC 0.963  參數 {'h': 16, 'd': 0.5, 'l2': 0.0001}  epoch 179  門檻 0.348  （7167 秒）
+  repeat 3 fold 3：AUC 0.778  參數 {'h': 16, 'd': 0.2, 'l2': 0.0001}  epoch 116  門檻 0.444  （7841 秒）
+  repeat 3 fold 4：AUC 1.000  參數 {'h': 64, 'd': 0.5, 'l2': 0.0001}  epoch 51  門檻 0.130  （8454 秒）
+  repeat 3 fold 5：AUC 0.722  參數 {'h': 64, 'd': 0.5, 'l2': 0.0001}  epoch 75  門檻 0.421  （9377 秒）
+analysis                 min10
+n_patients                 103
+n_ihca                      13
+n_features                  49
+auc_mean                 0.905
+auc_sd                   0.133
+pooled_auc_r1            0.896
+ci_low                    0.73
+ci_high                    1.0
+recall_mean              0.756
+precision_mean           0.723
+probe_nrec_auc_mean      0.396
+probe_lab_frac_auc_mean  0.673

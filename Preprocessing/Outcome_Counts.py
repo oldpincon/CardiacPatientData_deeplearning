@@ -1,7 +1,11 @@
+from pathlib import Path
+
 import pandas as pd
 
-train_df = pd.read_csv(
-    r'C:\Users\User\OneDrive\桌面\實驗室\論文\Data\CardiacPatientData.csv')
+# 資料路徑以本檔位置為準，從任何目錄執行都找得到
+DATA_DIR = Path(__file__).resolve().parent.parent / 'Data'
+
+train_df = pd.read_csv(DATA_DIR / 'CardiacPatientData.csv')
 
 # 查看存活與死亡的具體個數
 print("--- 數量統計 ---")

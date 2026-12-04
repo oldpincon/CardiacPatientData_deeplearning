@@ -1,0 +1,6 @@
+# 資料檔：Data/ 下的 CSV 刻意保留在 git 中，不忽略 *.csv
+*.xlsx
+# Python 快取與環境
+__pycache__/
+.ipynb_checkpoints/
+.venv/
