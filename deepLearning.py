@@ -1,4 +1,6 @@
 # version:main
+# ⚠️ 歷史紀錄（2026.04.09 會議用），結果不可報告：以列切分、缺失捷徑、預測的是 Outcome 而非 IHCA。
+# 論文用的方法是 MLP_nested_cv.py（設定見 MLP_預先指定.md）。
 from pathlib import Path
 
 import numpy as np

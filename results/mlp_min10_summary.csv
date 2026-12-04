@@ -1,0 +1,2 @@
+analysis,n_patients,n_ihca,n_features,auc_mean,auc_sd,pooled_auc_r1,ci_low,ci_high,recall_mean,precision_mean,probe_nrec_auc_mean,probe_lab_frac_auc_mean
+min10,103,13,49,0.9049382716049383,0.1327785833561024,0.8957264957264958,0.730317014446228,1.0,0.7555555555555554,0.7233333333333334,0.395679012345679,0.6734567901234569

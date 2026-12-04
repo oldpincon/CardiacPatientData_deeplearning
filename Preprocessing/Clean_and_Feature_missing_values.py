@@ -1,3 +1,5 @@
+# ⚠️ 歷史紀錄：本程式的缺失標記與全資料填補會造成「有沒有抽血」捷徑，只供舊版 deepLearning.py 使用。
+#    論文用的 MLP_nested_cv.py 讀原始 CSV，不使用本程式的輸出。
 from pathlib import Path
 
 import pandas as pd

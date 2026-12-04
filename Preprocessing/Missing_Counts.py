@@ -15,7 +15,7 @@ def Missing_Counts(Data, include_complete=True):
     if not include_complete:
         missing = missing[missing > 0]
 
-    missing.sort_values(ascending=False, inplace=True)
+    missing = missing.sort_values(ascending=False)
     Missing_Count = pd.DataFrame(
         {'Column Name': missing.index, 'Missing Count': missing.values})
     Missing_Count['Percentage(%)'] = Missing_Count['Missing Count'].apply(
