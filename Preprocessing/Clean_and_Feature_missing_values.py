@@ -1,9 +1,13 @@
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 
+# 資料路徑以本檔位置為準，從任何目錄執行都找得到
+DATA_DIR = Path(__file__).resolve().parent.parent / 'Data'
+
 # 1. 讀取數據
-# 直接使用從 C 槽開始的完整路徑
-train_df = pd.read_csv(r'C:\Users\User\OneDrive\桌面\實驗室\論文\Data\CardiacPatientData.csv')
+train_df = pd.read_csv(DATA_DIR / 'CardiacPatientData.csv')
 
 # 2. 定義需要處理的缺失欄位 (按缺失比例排序)
 # 這些欄位如果缺失，可能代表極高的死亡風險
@@ -45,7 +49,7 @@ print(train_df[display_cols].head())
 # 將處理好且乾淨的資料存成新檔案
 
 # 直接指定存檔到 Data 資料夾
-output_path = r'C:\Users\User\OneDrive\桌面\實驗室\論文\Data\CardiacPatientData_Cleaned.csv'
+output_path = DATA_DIR / 'CardiacPatientData_Cleaned.csv'
 train_df.to_csv(output_path, index=False)
 
 print(f"✅ 處理好的檔案已存入 Data 資料夾：{output_path}")

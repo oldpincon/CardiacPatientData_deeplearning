@@ -1,4 +1,6 @@
 # version:main
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -7,7 +9,8 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense
 import tensorflow as tf
 
-df = pd.read_csv(r'.\Data\CardiacPatientData_Cleaned.csv')
+# 資料路徑以本檔位置為準，從任何目錄執行都找得到
+df = pd.read_csv(Path(__file__).resolve().parent / 'Data' / 'CardiacPatientData_Cleaned.csv')
 
 
 x = df.drop(['Outcome', 'ID'], axis=1).values
@@ -45,4 +48,4 @@ print("測試集上的損失:", loss)
 print("測試集上的準確率:", accuracy)
 print("測試集上的抓漏率:", recall)
 print("測試集上的精準度:", precision)
-print("測試集上的辨識力:", accuracy)
+print("測試集上的辨識力:", auc)
