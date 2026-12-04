@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pandas as pd
-import numpy as np
 
 # 資料路徑以本檔位置為準，從任何目錄執行都找得到
 DATA_DIR = Path(__file__).resolve().parent.parent / 'Data'
@@ -10,7 +9,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / 'Data'
 train_df = pd.read_csv(DATA_DIR / 'CardiacPatientData.csv')
 
 # 2. 定義需要處理的缺失欄位 (按缺失比例排序)
-# 這些欄位如果缺失，可能代表極高的死亡風險
+# 這些欄位缺失的紀錄 IHCA 比例明顯較高（注意：這正是後來確認的缺失捷徑）
 cols_to_process = [
     'Urea', 'Ceratinine', 'Cl', 'Na', 'K',
     'TriageScore', 'Smoke', 'Alcoholic', 'FHCD'
@@ -52,5 +51,4 @@ print(train_df[display_cols].head())
 output_path = DATA_DIR / 'CardiacPatientData_Cleaned.csv'
 train_df.to_csv(output_path, index=False)
 
-print(f"✅ 處理好的檔案已存入 Data 資料夾：{output_path}")
-print("✅ 乾淨的資料已儲存為：CardiacPatientData_Cleaned.csv")
+print(f"✅ 處理好的檔案已存入：{output_path}")

@@ -9,6 +9,10 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Dense
 import tensorflow as tf
 
+# 固定亂數種子（Python、NumPy、TensorFlow），讓結果可重現
+SEED = 42
+tf.keras.utils.set_random_seed(SEED)
+
 # 資料路徑以本檔位置為準，從任何目錄執行都找得到
 df = pd.read_csv(Path(__file__).resolve().parent / 'Data' / 'CardiacPatientData_Cleaned.csv')
 
@@ -16,11 +20,14 @@ df = pd.read_csv(Path(__file__).resolve().parent / 'Data' / 'CardiacPatientData_
 x = df.drop(['Outcome', 'ID'], axis=1).values
 y = df['Outcome'].values
 
-scaler = StandardScaler()
-x = scaler.fit_transform(x)
-
+# 先切分再標準化：scaler 只能用訓練集 fit，避免測試集資訊洩漏
+# 注意：這裡仍是以「列」切分，同一病人可能同時出現在訓練與測試集（見 CLAUDE.md 已知問題）
 x_train, x_test, y_train, y_test = train_test_split(
-    x, y, test_size=0.2, random_state=42)
+    x, y, test_size=0.2, random_state=SEED, stratify=y)
+
+scaler = StandardScaler()
+x_train = scaler.fit_transform(x_train)
+x_test = scaler.transform(x_test)
 
 model = Sequential([
     Dense(64, activation='relu', input_shape=(x_train.shape[1],)),
