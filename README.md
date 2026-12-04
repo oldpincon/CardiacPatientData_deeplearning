@@ -35,4 +35,4 @@ python compare_with_baselines.py                     :: 需要主研究 repo 在
 ```
 
 資料路徑以程式檔位置為準，從任何目錄執行都可以。需要 pandas、numpy、scipy、scikit-learn、tensorflow。
-每個分析在一般 CPU 上約需 1 小時，三個分析可同時執行。
+三個分析同時執行時，每個約需 2.3 小時（16 核 CPU 實測）。

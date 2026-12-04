@@ -9,7 +9,7 @@
 - `MLP_預先指定.md`：跑之前寫定並 commit 的設定，結果附在文末。要改設定須另開版本、另寫預先指定文件。
 - `MLP_nested_cv.py --analysis {primary,no_labs,min10}`：讀原始 CSV，`IHCA = 1 - Outcome`，不合理值 → NaN → 病人內 LOCF → 最後 10 筆摘要特徵（與主研究 `summarize(delta=False)` 相同，已驗證逐值一致）。每一折內中位數填補 + 標準化；內層 3 折網格（8 組）選參數、epoch 數（中位數）與 Youden 門檻；外層用 5 個 seed 平均。外層 `StratifiedKFold(5, shuffle=True, random_state=42 + r)`，repeat 1–3，與主研究相同的折。
 - `compare_with_baselines.py`：讀主研究 repo 的 `results_baselines_v2_<analysis>_oof.csv`（唯讀），MLP vs RF / LR 配對 DeLong + Holm（6 個檢定）；DeLong 實作與主研究 `delong_v2.py` 相同，已對 RF vs LR 驗證結果一致。
-- 輸出在 `results/`。三個分析可同時跑，各約 1 小時。
+- 輸出在 `results/`。三個分析可同時跑，同時跑時各約 2.3 小時。
 - 不要讓這裡的程式 import 主研究 repo 的模組（兩邊各自演進）；只讀它的結果檔。
 
 ## 檔案
