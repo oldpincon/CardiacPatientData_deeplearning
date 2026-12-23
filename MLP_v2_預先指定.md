@@ -51,3 +51,45 @@ repeat 4–6 確認 0.898 → 0.919）。v2 檢查 MLP 是否也能從較長的�
 - `MLP_nested_cv.py --version v2 --analysis <analysis>`：`results/mlp_v2_<analysis>_folds.csv`、`_oof.csv`、`_summary.csv`。
   v1 的輸出檔名與行為不變。
 - `compare_mlp_v2.py`：`results/delong_mlp_v2.csv`、`results/length_matched_mlp_v2.csv`。
+
+---
+
+## 結果（2026-12-23，repeat 1–3）
+
+`run_mlp.ps1 -Version v2 -Analysis <analysis>`（每折一個程序，設定與上方相同），比較用 `compare_mlp_v2.py`。
+輸出：`results/mlp_v2_<analysis>_*.csv`、`results/delong_mlp_v2.csv`、`results/length_matched_mlp_v2.csv`。
+
+### repeat 1–3 平均
+| 分析 | 模型 | pooled AUC | 同長度組內 AUC |
+|---|---|---|---|
+| primary | MLP v2 | 0.766 | 0.783 |
+| | MLP v1 | 0.871 | 0.849 |
+| | RF | 0.881 | 0.864 |
+| | RF_len50 | 0.935 | 0.920 |
+| | 只用紀錄筆數 | 0.702 | 0.486 |
+| no_labs | MLP v2 | 0.785 | 0.817 |
+| | MLP v1 | 0.842 | 0.829 |
+| | RF | 0.866 | 0.850 |
+| | RF_len50 | 0.933 | 0.917 |
+| | 只用紀錄筆數 | 0.702 | 0.486 |
+| min10 | MLP v2 | 0.879 | 0.866 |
+| | MLP v1 | 0.885 | 0.859 |
+| | RF | 0.875 | 0.858 |
+| | RF_len50 | 0.881 | 0.866 |
+| | 只用紀錄筆數 | 0.597 | 0.456 |
+
+### 主要比較：v2 vs v1（每個 repeat 配對 DeLong，分析內 Holm）
+| 分析 | r1 差異（p_holm） | r2 | r3 |
+|---|---|---|---|
+| primary | −0.052（0.312） | −0.161（**0.041**） | −0.101（0.189） |
+| no_labs | +0.022（0.595） | −0.088（0.218） | −0.105（0.390） |
+| min10 | +0.005（1.000） | +0.007（1.000） | −0.031（0.285） |
+
+### 次要比較：v2 vs RF / RF_len50
+- 唯一 Holm 後顯著：primary repeat 2，v2 < RF_len50（−0.211，p_holm 0.039）。其餘皆不顯著。
+
+### 判定
+- 3 個分析中有 **0 個**同時滿足「pooled AUC 高於 v1」與「同長度組內 AUC 高於 v1」（min10 的同長度組內 AUC 略高，0.866 vs 0.859，但 pooled AUC 較低）。
+- **未判定進步**：依預先指定不跑 repeat 4–6 確認，MLP 論文版本維持 v1；v2 照實報告為負面結果。
+- primary 中 v2 顯著差於 v1（repeat 2）。可能原因（事後推測，未檢定）：77 個特徵對 112 位病人的 MLP 太多，較長視窗的摘要稀釋了最後幾筆的訊號；RF 在同樣的 50 筆視窗下反而進步，可能 MLP 對特徵數較敏感；但 RF_len50 也可能部分受紀錄長度影響，兩者不能直接歸因。
+- 依預先指定，不再依 v2 結果調整設定後重跑。

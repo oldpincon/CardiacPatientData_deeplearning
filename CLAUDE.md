@@ -10,6 +10,8 @@
 - `MLP_nested_cv.py --analysis {primary,no_labs,min10}`：讀原始 CSV，`IHCA = 1 - Outcome`，不合理值 → NaN → 病人內 LOCF → 最後 10 筆摘要特徵（與主研究 `summarize(delta=False)` 相同，已驗證逐值一致）。每一折內中位數填補 + 標準化；內層 3 折網格（8 組）選參數、epoch 數（中位數）與 Youden 門檻；外層用 5 個 seed 平均。外層 `StratifiedKFold(5, shuffle=True, random_state=42 + r)`，repeat 1–3，與主研究相同的折。
 - `compare_with_baselines.py`：讀主研究 repo 的 `results_baselines_v2_<analysis>_oof.csv`（唯讀），MLP vs RF / LR 配對 DeLong + Holm（6 個檢定）；DeLong 實作與主研究 `delong_v2.py` 相同，已對 RF vs LR 驗證結果一致。
 - 輸出在 `results/`。三個分析可同時跑，同時跑時各約 2.3 小時。
+- `MLP_v2_預先指定.md`：v2（50 筆視窗 + 4 個變化量特徵，`--version v2`）。2026-12-23 結果：3 個分析皆未優於 v1（primary repeat 2 顯著較差），**論文版本維持 v1**，v2 照實報告為負面結果。比較程式 `compare_mlp_v2.py`。
+- 長時間執行用 `powershell -ExecutionPolicy Bypass -File run_mlp.ps1 -Version <v1|v2> -Analysis <analysis> [-FirstRepeat 4]`：每折一個程序（`--one-fold`），避免 TensorFlow 在 Windows 累積記憶體；每折存在 `results/ckpt_<tag>/`（gitignore），中斷後重跑同一指令會接著跑。log 在 `results/log_mlp_<version>_<analysis>.txt`。
 - 不要讓這裡的程式 import 主研究 repo 的模組（兩邊各自演進）；只讀它的結果檔。
 
 ## 檔案

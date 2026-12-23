@@ -1,0 +1,103 @@
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 1 fold 1：AUC 0.868  參數 {'h': 64, 'd': 0.2, 'l2': 0.01}  epoch 200  門檻 0.165  （255 秒）
+  （本次程序完成一折，255 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 1 fold 2：AUC 1.000  參數 {'h': 16, 'd': 0.5, 'l2': 0.01}  epoch 215  門檻 0.220  （205 秒）
+  （本次程序完成一折，205 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 1 fold 3：AUC 0.912  參數 {'h': 16, 'd': 0.2, 'l2': 0.0001}  epoch 85  門檻 0.720  （208 秒）
+  （本次程序完成一折，208 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 1 fold 4：AUC 0.736  參數 {'h': 16, 'd': 0.2, 'l2': 0.0001}  epoch 88  門檻 0.555  （200 秒）
+  （本次程序完成一折，200 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 1 fold 5：AUC 0.708  參數 {'h': 64, 'd': 0.2, 'l2': 0.01}  epoch 160  門檻 0.878  （225 秒）
+  （本次程序完成一折，225 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 2 fold 1：AUC 0.816  參數 {'h': 16, 'd': 0.2, 'l2': 0.0001}  epoch 69  門檻 0.348  （213 秒）
+  （本次程序完成一折，213 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 2 fold 2：AUC 0.789  參數 {'h': 16, 'd': 0.2, 'l2': 0.01}  epoch 257  門檻 0.529  （251 秒）
+  （本次程序完成一折，251 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 2 fold 3：AUC 0.965  參數 {'h': 16, 'd': 0.2, 'l2': 0.0001}  epoch 69  門檻 0.759  （183 秒）
+  （本次程序完成一折，183 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 2 fold 4：AUC 0.431  參數 {'h': 16, 'd': 0.2, 'l2': 0.0001}  epoch 82  門檻 0.207  （218 秒）
+  （本次程序完成一折，218 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 2 fold 5：AUC 0.708  參數 {'h': 16, 'd': 0.2, 'l2': 0.01}  epoch 193  門檻 0.654  （255 秒）
+  （本次程序完成一折，255 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 3 fold 1：AUC 0.434  參數 {'h': 64, 'd': 0.2, 'l2': 0.0001}  epoch 47  門檻 0.052  （274 秒）
+  （本次程序完成一折，274 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 3 fold 2：AUC 1.000  參數 {'h': 16, 'd': 0.5, 'l2': 0.01}  epoch 147  門檻 0.503  （201 秒）
+  （本次程序完成一折，201 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 3 fold 3：AUC 0.825  參數 {'h': 16, 'd': 0.5, 'l2': 0.01}  epoch 132  門檻 0.733  （227 秒）
+  （本次程序完成一折，227 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 3 fold 4：AUC 0.972  參數 {'h': 64, 'd': 0.2, 'l2': 0.01}  epoch 49  門檻 0.428  （170 秒）
+  （本次程序完成一折，170 秒；尚有未完成的折）
+WARNING:tensorflow:From C:\Users\user\lab\CardiacPatientData_LSTM\.venv\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+[mlp_v2_no_labs] 病人 112，IHCA 19，視窗 50 筆，特徵 72 個
+  repeat 3 fold 5：AUC 0.819  參數 {'h': 16, 'd': 0.2, 'l2': 0.01}  epoch 150  門檻 0.589  （221 秒）
+analysis                 no_labs
+n_patients                   112
+n_ihca                        19
+n_features                    72
+auc_mean                   0.799
+auc_sd                     0.179
+pooled_auc_r1               0.83
+ci_low                     0.671
+ci_high                    0.959
+recall_mean                0.622
+precision_mean             0.717
+probe_nrec_auc_mean        0.696
+probe_lab_frac_auc_mean    0.555
+完成：v2 no_labs
