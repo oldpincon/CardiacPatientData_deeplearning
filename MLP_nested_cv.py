@@ -1,7 +1,9 @@
 """
 MLP_nested_cv.py — 病人層級 nested CV 的 MLP（論文用版本）
 ============================================================
-設定全部依 `MLP_預先指定.md`（跑之前已 commit），不要事後調整；要改請另開版本。
+設定全部依預先指定文件（跑之前已 commit），不要事後調整；要改請另開版本。
+  v1：`MLP_預先指定.md`（最後 10 筆、6 個生命徵象摘要）
+  v2：`MLP_v2_預先指定.md`（最後 50 筆、另加 4 個變化量特徵）
 
 與舊版 deepLearning.py 的差別：
 - 以病人為單位（每人一筆樣本），不再以列切分
@@ -13,8 +15,10 @@ MLP_nested_cv.py — 病人層級 nested CV 的 MLP（論文用版本）
 OOF 預測可與其 RF / LR 逐病人配對比較（見 compare_with_baselines.py）。
 
 執行：
-  python MLP_nested_cv.py --analysis primary            # 正式（repeat 1–3）
-  python MLP_nested_cv.py --analysis primary --quick    # 只測試程式能不能跑
+  python MLP_nested_cv.py --analysis primary                       # v1 正式（repeat 1–3）
+  python MLP_nested_cv.py --version v2 --analysis primary          # v2 正式（repeat 1–3）
+  python MLP_nested_cv.py --version v2 --analysis primary --first-repeat 4   # 確認（repeat 4–6）
+  python MLP_nested_cv.py --analysis primary --quick               # 只測試程式能不能跑
 """
 
 import os
@@ -47,8 +51,10 @@ RESULTS = ROOT / "results"
 VITALS = ["SBP", "DBP", "HR", "RR", "BT", "SpO2", "GCS"]
 STATIC = ["Age", "Gender"]
 LABS = ["Na", "K", "Cl", "Urea", "Ceratinine"]
-MAX_LEN = 10
-MIN10_RECORDS = 10
+MIN10_RECORDS = 10             # min10 的定義（紀錄 ≥ 10 筆），不隨視窗長度改變
+DELTA_STATS = ["delta_last", "delta_min", "delta_max", "delta_absmean"]
+# 各版本的視窗長度與是否加變化量特徵（預先指定）
+VERSIONS = {"v1": dict(max_len=10, delta=False), "v2": dict(max_len=50, delta=True)}
 N_OUTER, N_INNER = 5, 3
 BASE_SEED = 42
 N_REPEATS = 3
@@ -64,8 +70,8 @@ LR, BATCH, MAX_EPOCHS, PATIENCE, N_FINAL_SEEDS = 1e-3, 16, 300, 20, 5
 # ============================================================
 # 1. 資料：規則式前處理（不需 fit，不會洩漏）
 # ============================================================
-def load_patients(use_labs, min_records):
-    """回傳每位病人最後 MAX_LEN 筆（LOCF 後、尚未填補）的序列與標籤。"""
+def load_patients(use_labs, min_records, max_len):
+    """回傳每位病人最後 max_len 筆（LOCF 後、尚未填補）的序列與標籤。"""
     df = pd.read_csv(DATA_RAW)
     df = df.sort_values("ID", kind="mergesort").reset_index(drop=True)  # 病人內保留原列順序
     df["IHCA"] = 1 - df["Outcome"]                                      # Outcome == 0 代表 IHCA
@@ -83,17 +89,19 @@ def load_patients(use_labs, min_records):
             continue
         if g["IHCA"].nunique() != 1:
             raise ValueError(f"病人 {pid} 的 Outcome 不一致")
-        X.append(g[cols].values[-MAX_LEN:].astype(float))
+        X.append(g[cols].values[-max_len:].astype(float))
         y.append(int(g["IHCA"].iloc[-1]))
         ids.append(pid)
         nrec.append(len(g))
-        lab_frac.append(g["_lab_measured"].values[-MAX_LEN:].mean())
+        lab_frac.append(g["_lab_measured"].values[-max_len:].mean())
     return X, np.array(y), np.array(ids), np.array(nrec, float), np.array(lab_frac), cols
 
 
-def summarize(X_list, cols):
-    """每位病人的摘要特徵（與主研究 baselines_nested_v2.summarize(delta=False) 相同定義）。"""
-    t = np.arange(MAX_LEN, dtype=float)
+def summarize(X_list, cols, max_len, delta=False):
+    """每位病人的摘要特徵（與主研究 baselines_nested_v2.summarize 相同定義）。
+    delta=True 時每項生命徵象另加 4 個「與上一筆的差」特徵（v2）。"""
+    t = np.arange(max_len, dtype=float)
+    n_vit = 6 + (len(DELTA_STATS) if delta else 0)
     feats, names = [], []
     for x in X_list:
         row = []
@@ -103,17 +111,24 @@ def summarize(X_list, cols):
                 ok = ~np.isnan(v)
                 vv = v[ok]
                 if len(vv) == 0:
-                    row += [np.nan] * 6
+                    row += [np.nan] * n_vit
                     continue
                 slope = np.polyfit(t[:len(v)][ok], vv, 1)[0] if len(vv) >= 2 else 0.0
                 row += [vv[-1], vv.mean(), vv.min(), vv.max(),
                         vv.std() if len(vv) > 1 else 0.0, slope]
+                if delta:
+                    d = np.diff(vv)
+                    row += ([d[-1], d.min(), d.max(), np.abs(d).mean()] if len(d)
+                            else [0.0] * len(DELTA_STATS))
             else:
                 row.append(v[-1])
         feats.append(row)
     for c in cols:
-        names += ([f"{c}_{s}" for s in ["last", "mean", "min", "max", "std", "slope"]]
-                  if c in VITALS else [f"{c}_last"])
+        if c in VITALS:
+            stats = ["last", "mean", "min", "max", "std", "slope"] + (DELTA_STATS if delta else [])
+            names += [f"{c}_{s}" for s in stats]
+        else:
+            names.append(f"{c}_last")
     return np.array(feats, dtype=float), names
 
 
@@ -221,24 +236,31 @@ def shortcut_probe(v, y, tr, te):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--analysis", choices=["primary", "no_labs", "min10"], default="primary")
+    ap.add_argument("--version", choices=list(VERSIONS), default="v1")
     ap.add_argument("--repeats", type=int, default=N_REPEATS)
+    ap.add_argument("--first-repeat", type=int, default=1,
+                    help="從第幾個 repeat 開始（確認分析用 4，見 MLP_v2_預先指定.md）")
     ap.add_argument("--quick", action="store_true", help="只測試程式能跑（1 repeat、2 組參數、少量 epoch）")
     a = ap.parse_args()
     tf.config.experimental.enable_op_determinism()
 
+    ver = VERSIONS[a.version]
     use_labs = a.analysis != "no_labs"
     min_records = MIN10_RECORDS if a.analysis == "min10" else 1
-    X_list, y, ids, nrec, lab_frac, cols = load_patients(use_labs, min_records)
-    X, names = summarize(X_list, cols)
+    X_list, y, ids, nrec, lab_frac, cols = load_patients(use_labs, min_records, ver["max_len"])
+    X, names = summarize(X_list, cols, ver["max_len"], ver["delta"])
     grid, max_epochs, n_seeds, repeats = GRID, MAX_EPOCHS, N_FINAL_SEEDS, a.repeats
     if a.quick:
         grid, max_epochs, n_seeds, repeats = GRID[:2], 5, 1, 1
-    print(f"[MLP_{a.analysis}] 病人 {len(y)}，IHCA {y.sum()}，特徵 {X.shape[1]} 個"
+    # v1、repeat 1 起的檔名與舊版相同（mlp_<analysis>）
+    tag = (f"mlp{'' if a.version == 'v1' else '_' + a.version}_{a.analysis}"
+           f"{f'_r{a.first_repeat}' if a.first_repeat != 1 else ''}")
+    print(f"[{tag}] 病人 {len(y)}，IHCA {y.sum()}，視窗 {ver['max_len']} 筆，特徵 {X.shape[1]} 個"
           f"{'（quick 測試，結果不可用）' if a.quick else ''}")
 
     fold_rows, oof_rows = [], []
     t0 = time.time()
-    for r in range(repeats):
+    for r in range(a.first_repeat - 1, a.first_repeat - 1 + repeats):
         seed = BASE_SEED + r
         outer = StratifiedKFold(N_OUTER, shuffle=True, random_state=seed)
         for f, (tr, te) in enumerate(outer.split(X, y), start=1):
@@ -268,7 +290,7 @@ def main():
                   flush=True)
 
     folds, oof = pd.DataFrame(fold_rows), pd.DataFrame(oof_rows)
-    o1 = oof[oof.repeat == 1]
+    o1 = oof[oof.repeat == oof.repeat.min()]            # 第一個 repeat（預設 1；確認分析為 4）
     lo, hi = bootstrap_ci(o1.y.values, o1.proba.values)
     summary = pd.DataFrame([{
         "analysis": a.analysis, "n_patients": len(y), "n_ihca": int(y.sum()), "n_features": X.shape[1],
@@ -282,7 +304,6 @@ def main():
         print("quick 測試完成，不寫入結果檔。")
         return
     RESULTS.mkdir(exist_ok=True)
-    tag = f"mlp_{a.analysis}"
     folds.to_csv(RESULTS / f"{tag}_folds.csv", index=False)
     oof.to_csv(RESULTS / f"{tag}_oof.csv", index=False)
     summary.to_csv(RESULTS / f"{tag}_summary.csv", index=False)
