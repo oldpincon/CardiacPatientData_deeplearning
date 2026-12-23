@@ -11,21 +11,31 @@ param(
     [string]$Version = "v1",
     [Parameter(Mandatory = $true)][ValidateSet("primary", "no_labs", "min10")][string]$Analysis,
     [int]$FirstRepeat = 1,
-    [string]$Python = "$PSScriptRoot\..\CardiacPatientData_LSTM\.venv\Scripts\python.exe"
+    [string]$Python = "",                       # 預設：主研究 repo 的 .venv
+    [string]$ResultsDir = "results",            # 測試時可指到暫存資料夾
+    [switch]$Quick                              # 只測試腳本流程（結果不可用）
 )
 
+$ErrorActionPreference = "Stop"
+# PowerShell 5.1 的參數預設值拿不到 $PSScriptRoot，所以在這裡設定
+if (-not $Python) { $Python = Join-Path $PSScriptRoot "..\CardiacPatientData_LSTM\.venv\Scripts\python.exe" }
+$Python = (Resolve-Path $Python).Path      # 轉成絕對路徑，找不到就直接報錯
+$ErrorActionPreference = "Continue"
 $env:PYTHONUTF8 = "1"
 $env:TF_CPP_MIN_LOG_LEVEL = "3"
 Set-Location $PSScriptRoot
 $suffix = if ($FirstRepeat -ne 1) { "_r$FirstRepeat" } else { "" }
-$log = "results\log_mlp_${Version}_${Analysis}${suffix}.txt"
-New-Item -ItemType Directory -Force results | Out-Null
+New-Item -ItemType Directory -Force $ResultsDir | Out-Null
+$ResultsDir = (Resolve-Path $ResultsDir).Path
+$log = Join-Path $ResultsDir "log_mlp_${Version}_${Analysis}${suffix}$(if ($Quick) { '_quick' }).txt"
+$extra = if ($Quick) { "--quick" } else { "" }
 
 function Write-Log($msg) { Write-Host $msg; Add-Content -Path $log -Value $msg -Encoding UTF8 }
 
 while ($true) {
     # 交給 cmd 重新導向：log 保持 UTF-8（PowerShell 5.1 的 >> 會寫成 UTF-16）
-    cmd /c "`"$Python`" MLP_nested_cv.py --version $Version --analysis $Analysis --first-repeat $FirstRepeat --one-fold >> $log 2>&1"
+    # 外層多一對引號：cmd /c 會去掉整串最外面的一對引號
+    cmd /c "`"`"$Python`" MLP_nested_cv.py --version $Version --analysis $Analysis --first-repeat $FirstRepeat --one-fold --results-dir `"$ResultsDir`" $extra >> `"$log`" 2>&1`""
     $code = $LASTEXITCODE
     if ($code -eq 3) { continue }              # 完成一折，還有未完成的折
     if ($code -eq 0) { Write-Log "完成：$Version $Analysis"; exit 0 }
