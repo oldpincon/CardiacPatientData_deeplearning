@@ -27,6 +27,7 @@ os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 
 import argparse
 import itertools
+import sys
 import time
 from pathlib import Path
 
@@ -241,7 +242,13 @@ def main():
     ap.add_argument("--first-repeat", type=int, default=1,
                     help="從第幾個 repeat 開始（確認分析用 4，見 MLP_v2_預先指定.md）")
     ap.add_argument("--quick", action="store_true", help="只測試程式能跑（1 repeat、2 組參數、少量 epoch）")
+    ap.add_argument("--one-fold", action="store_true",
+                    help="只跑一個尚未完成的折就結束（exit code 3），由 run_mlp.ps1 重複呼叫。"
+                         "每折結果存在 ckpt 資料夾，中斷後重跑會接續。只改執行方式，結果與一次跑完相同")
+    ap.add_argument("--results-dir", default=None,
+                    help="結果與 ckpt 的資料夾（預設 results/）；quick 測試時指定才會寫檔，用來核對")
     a = ap.parse_args()
+    results_dir = Path(a.results_dir) if a.results_dir else RESULTS
     tf.config.experimental.enable_op_determinism()
 
     ver = VERSIONS[a.version]
@@ -254,16 +261,30 @@ def main():
         grid, max_epochs, n_seeds, repeats = GRID[:2], 5, 1, 1
     # v1、repeat 1 起的檔名與舊版相同（mlp_<analysis>）
     tag = (f"mlp{'' if a.version == 'v1' else '_' + a.version}_{a.analysis}"
-           f"{f'_r{a.first_repeat}' if a.first_repeat != 1 else ''}")
+           f"{f'_r{a.first_repeat}' if a.first_repeat != 1 else ''}{'_quick' if a.quick else ''}")
+    ckpt_dir = results_dir / f"ckpt_{tag}"
+    if a.one_fold:
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
     print(f"[{tag}] 病人 {len(y)}，IHCA {y.sum()}，視窗 {ver['max_len']} 筆，特徵 {X.shape[1]} 個"
           f"{'（quick 測試，結果不可用）' if a.quick else ''}")
 
     fold_rows, oof_rows = [], []
+    ran_one = False
     t0 = time.time()
     for r in range(a.first_repeat - 1, a.first_repeat - 1 + repeats):
         seed = BASE_SEED + r
         outer = StratifiedKFold(N_OUTER, shuffle=True, random_state=seed)
         for f, (tr, te) in enumerate(outer.split(X, y), start=1):
+            ckpt = ckpt_dir / f"r{r + 1}_f{f}.pkl"
+            if a.one_fold and ckpt.exists():            # 已完成的折：讀回結果
+                saved = pd.read_pickle(ckpt)
+                fold_rows.append(saved["fold_row"])
+                oof_rows += saved["oof_rows"]
+                continue
+            if a.one_fold and ran_one:                  # 本程序已跑完一折：結束，由外部迴圈重開
+                print(f"  （本次程序完成一折，{time.time() - t0:.0f} 秒；尚有未完成的折）", flush=True)
+                sys.exit(3)
+            ran_one = True
             inner_seed = seed * 10 + f
             best = inner_search(X[tr], y[tr], inner_seed, grid, max_epochs)
             pp = fold_preprocessor(X[tr])               # 外層：只用外層訓練病人 fit
@@ -281,9 +302,12 @@ def main():
                 **{f"param_{k}": v for k, v in best["params"].items()},
                 "probe_nrec_auc": shortcut_probe(nrec, y, tr, te),
                 "probe_lab_frac_auc": shortcut_probe(lab_frac, y, tr, te)})
-            oof_rows += [{"repeat": r + 1, "fold": f, "ID": ids[i], "y": int(y[i]),
-                          "proba": float(pi), "pred": int(pi >= best["thr"])}
-                         for i, pi in zip(te, p)]
+            new_oof = [{"repeat": r + 1, "fold": f, "ID": ids[i], "y": int(y[i]),
+                        "proba": float(pi), "pred": int(pi >= best["thr"])}
+                       for i, pi in zip(te, p)]
+            oof_rows += new_oof
+            if a.one_fold:
+                pd.to_pickle({"fold_row": fold_rows[-1], "oof_rows": new_oof}, ckpt)
             fr = fold_rows[-1]
             print(f"  repeat {r + 1} fold {f}：AUC {fr['auc']:.3f}  參數 {best['params']}  "
                   f"epoch {best['epochs']}  門檻 {best['thr']:.3f}  （{time.time() - t0:.0f} 秒）",
@@ -300,13 +324,13 @@ def main():
         "probe_nrec_auc_mean": folds.probe_nrec_auc.mean(),
         "probe_lab_frac_auc_mean": folds.probe_lab_frac_auc.mean()}])
 
-    if a.quick:
+    if a.quick and not a.results_dir:
         print("quick 測試完成，不寫入結果檔。")
         return
-    RESULTS.mkdir(exist_ok=True)
-    folds.to_csv(RESULTS / f"{tag}_folds.csv", index=False)
-    oof.to_csv(RESULTS / f"{tag}_oof.csv", index=False)
-    summary.to_csv(RESULTS / f"{tag}_summary.csv", index=False)
+    results_dir.mkdir(exist_ok=True)
+    folds.to_csv(results_dir / f"{tag}_folds.csv", index=False)
+    oof.to_csv(results_dir / f"{tag}_oof.csv", index=False)
+    summary.to_csv(results_dir / f"{tag}_summary.csv", index=False)
     print(summary.round(3).T.to_string(header=False))
 
 

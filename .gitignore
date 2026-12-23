@@ -4,3 +4,5 @@
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+# 每折 checkpoint（run_mlp.ps1 / --one-fold 產生，跑完可刪）
+results/ckpt_*/
